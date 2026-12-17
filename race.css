@@ -1,0 +1,43 @@
+#match .tele{padding:11px 0}
+#match .tele small{margin-top:4px;font-variant-numeric:tabular-nums}
+#match .tele .row{gap:4px}
+#match .tele strong{font-weight:600;font-variant-numeric:tabular-nums}
+#match .tele button{padding:4px 10px;font-size:.85rem;min-height:32px}
+#match button:disabled{opacity:.53;cursor:default;pointer-events:none}
+#match .tele.scanning b,#scanPhase{color:var(--a)}
+#scanStatus{padding:1px 0 12px;font-size:.87rem}
+#scanStatus .row{flex-wrap:wrap;row-gap:4px}
+#scanPhase,#scanN{white-space:nowrap}
+#scanN{color:var(--muted);font-variant-numeric:tabular-nums;margin-inline-start:auto}
+#scanProgress{display:block;appearance:none;border:none;overflow:hidden;border-radius:4px;width:100%;height:5px;background:#e5eef0;color:var(--cyan);margin-top:9px}
+#scanProgress::-webkit-progress-bar{background:#e5eef0}
+#scanProgress::-webkit-progress-value{background:var(--cyan)}
+#scanProgress::-moz-progress-bar{background:var(--cyan)}
+#handIn{margin:12px 0 0;width:100%}
+#raceHUD .team strong{font-size:1.6rem}
+#raceHUD #result{white-space:normal;width:max-content;max-width:calc(100% - 24px);line-height:1.6;pointer-events:auto}
+#raceHUD #result b{margin-bottom:3px}
+#raceHUD #result button{margin-top:14px;padding-inline:20px;min-height:32px;font-size:.88rem}
+#raceBar #rate{width:47px;padding-inline:4px}
+.scoreTable{width:100%;border-collapse:collapse;font-size:.91rem;text-align:right;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.scoreTable :is(th,td){border-bottom:1px solid var(--line);padding:9px 3px}
+.scoreTable :is(th,td):first-child{text-align:left}
+.scoreTable th{color:var(--muted);font-weight:500}
+@media(max-width:800px){
+ #raceHUD .team strong{font-size:1.27rem}
+ #raceHUD #result{top:55%;padding:12px 18px;font-size:.87rem}
+ #raceHUD #result b{font-size:1.08rem}
+ #raceHUD #result button{margin-top:9px}
+ #raceBar button{min-width:34px}
+ #raceBar #rate{width:39px}
+ #raceHUD #score{gap:12px}
+ #raceHUD .team{gap:7px}
+ .scoreTable{font-size:.8rem}
+ #raceHUD #puckTip{max-width:calc(100% - 22px);width:max-content;white-space:normal}
+}
+@media(max-width:360px){
+ #raceBar hr{margin:0 3px}
+ #raceHUD #score{gap:8px;padding:6px 8px}
+ #raceBar .primary{padding-inline:7px}
+ #views button{padding-inline:8px}
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ywent2</title>
+<meta name="description" content="逐件拆解 TJ02-A 体积测量仪，检查模块、引脚和物料，在三维赛场模拟三件扫描与评分。">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Ywent2">
+<meta property="og:description" content="三维拆解 TJ02-A 光电体积测量仪，查阅器件与工程资料，模拟三工位自动测量。">
+<link rel="stylesheet" href="race.css">
+<link rel="stylesheet" href="purchase.css">
+</head>
+<body>
+<header>
+ <div class="brand"><span class="mark"><svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 1.5 37 11 20 20.5 3 11Z" fill="#28ccc6"/><path d="M3 15l15 8.5v15L3 30Z" fill="#098e92"/><path d="M22 23.5 37 15v7.5L22 31Z" fill="#0bb5b7"/><path d="m22 34.5 15-8.3V30l-15 8.5Z" fill="#163d51"/></svg></span>Ywent2</div>
+ <nav aria-label="主导航"><button data-page="model" class="on"><i data-i="Box"></i>整机模型</button><button data-page="bom"><i data-i="ClipboardList"></i>物料清单</button><button data-page="race"><i data-i="Flag"></i>赛场仿真</button></nav>
+ <div class="headActions"><button id="help" aria-label="使用说明" title="使用说明"><i data-i="CircleHelp"></i></button><button id="docs" class="outline" aria-label="设计资料"><i data-i="BookOpen"></i><span>设计资料</span></button><button class="primary" id="share" aria-label="分享" title="分享"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+</header>
+<main id="workspace" class="model">
+ <section id="stage" aria-label="整机交互三维模型">
+  <canvas id="viewport" aria-label="可旋转和缩放的三维视图，点击设备部件可查阅型号"></canvas>
+  <div id="waiting"><i data-i="Box"></i>正在装配三维模型</div>
+  <div id="modelHUD">
+   <div class="intro"><div class="eyebrow"><span></span>TJ02-A</div><h1>光电体积测量仪</h1><div class="meta"><span>480 × 400 × 480 mm</span><em></em>约 9.95 kg</div></div>
+   <div id="viewTools" class="floater"><button data-do="in" title="放大" aria-label="放大"><i data-i="ZoomIn"></i></button><button data-do="out" title="缩小" aria-label="缩小"><i data-i="ZoomOut"></i></button><hr><button data-do="home" title="重置视角" aria-label="重置视角"><i data-i="RotateCcw"></i></button><button data-do="wide" title="展开视图" aria-label="展开视图"><i data-i="Maximize"></i></button></div>
+   <svg id="leaders"></svg><div id="labels"></div>
+   <div id="controls" class="floater">
+     <button data-do="assemble" class="active"><i data-i="Box"></i>装配</button><button data-do="explode"><i data-i="Layers"></i>爆炸图</button><hr><button data-do="tags" title="部件标注" aria-label="部件标注" class="tinted"><i data-i="Tag"></i></button><button data-do="spin" title="自动旋转" aria-label="自动旋转"><i data-i="Orbit"></i></button><button data-do="sight" title="光路演示" aria-label="光路演示"><i data-i="ScanEye"></i></button><button data-do="wire" title="接线演示" aria-label="接线演示"><i data-i="Cable"></i></button>
+   </div>
+   <div class="hints"><i data-i="Rotate3D"></i>拖动旋转 <b></b>滚轮缩放 <b></b>点击选件</div>
+   <div class="triad"><canvas id="axes" width="158" height="158" aria-label="空间坐标轴"></canvas></div>
+    <div id="sightInfo" hidden>单停位光路 · 每件左右各投 36 帧</div>
+    <div id="wireInfo" hidden><div class="segs"><button data-wire="power">供电分配</button><button data-wire="motion">运动控制</button><button data-wire="start">启动与安全</button></div><p id="wireText"></p></div>
+   <div id="hover" hidden></div>
+  </div>
+  <div id="raceHUD" hidden>
+   <div id="score" class="floater">
+    <div class="team t0">完成 <strong id="s0">0/3</strong></div>
+    <div class="clock"><span id="kind">剩余时间</span><strong id="time">10:00</strong></div>
+    <div class="team t1">工位 <strong id="s1">A</strong></div>
+   </div>
+   <div id="views" class="floater" aria-label="切换仿真视角"><button class="active" data-v="angle">全景</button><button data-v="top" title="隐藏上部机架，观察三件样品">俯视</button><button data-v="follow">跟随</button><button data-v="cam">相机</button></div>
+   <div id="raceBar" class="floater">
+    <button id="run" class="primary">开始测量</button>
+    <button id="restart" title="同组重测" aria-label="同组重测"><i data-i="RotateCcw"></i></button>
+    <button id="shuffle" title="重新抽件" aria-label="重新抽件"><i data-i="Shuffle"></i></button>
+    <hr><button id="rate" title="切换仿真速度" aria-label="切换仿真速度">4×</button>
+    <button id="track" title="显示或隐藏光路" aria-label="显示或隐藏光路" aria-pressed="true" class="tinted"><i data-i="ScanEye"></i></button>
+   </div>
+   <div id="result" role="status" hidden></div><div id="puckTip" role="status" hidden></div>
+  </div>
+
+ </section>
+ <aside id="rail">
+  <section id="browse">
+   <div class="railHead"><div class="row"><h2>部件浏览</h2><span class="counter">51 项</span></div><div class="search"><i data-i="Search"></i><input type="search" placeholder="搜索部件、型号、位号" id="partSearch" aria-label="搜索设备部件"></div></div>
+   <div id="partList"></div>
+   <button class="railFoot" data-page="bom"><i data-i="List"></i>物料清单与采购渠道 <i data-i="ChevronRight"></i></button>
+  </section>
+  <section id="detail" hidden></section>
+  <section id="match" hidden>
+   <div class="row"><h2>仿真控制</h2><span class="counter">模拟数据</span></div>
+   <h3>测量方案</h3><div class="segs"><button data-mode="regular" class="active" title="各测一次，切换方案将重置本轮">单次扫描</button><button data-mode="repeat" title="逐件连续扫描三次取中位数，切换方案将重置本轮">三次取中</button></div>
+   <h3>触发方式</h3><div class="segs"><button data-pilot="auto" class="active">自动连测</button><button data-pilot="manual">分步触发</button></div>
+   <p id="pilotHint"></p>
+   <div id="scanStatus"><div class="row"><b id="scanPhase"></b><span id="scanN"></span></div><progress id="scanProgress" value="0" max="1" aria-label="当前工位测量进度"></progress></div>
+   <section id="telemetry" aria-label="三件体积测量记录"></section>
+   <button class="primary" id="handIn" hidden>提交三件结果</button>
+   <h3 class="logHead">测量记录<span id="seed"></span></h3><div id="log"></div>
+   <div class="fact">三件共用 10 分钟，只提交一次。按 A、B、C 各占 20%、30%、50% 计算加权相对误差 P，越小越好。</div>
+   <button id="math" class="outline"><i data-i="Info"></i>规则与仿真边界</button>
+  </section>
+
+ </aside>
+</main>
+<section id="bom" hidden>
+ <div class="sheet"><div class="row"><div><div class="eyebrow"><span></span>TJ02-A</div><h1>物料清单</h1></div><div class="purchaseTools"><button id="csv" class="outline">导出 CSV</button><a class="link" href="files/bom.xlsx" download="TJ02-A_采购与装配清单.xlsx" id="orderBook"><i data-i="Download"></i>采购表</a></div></div>
+ <div class="totals"><div>物料种类<strong>55 <small>项</small></strong></div><div>装机估重<strong>9,950.39 <small>g</small></strong></div><div>装机估价<strong>¥7,302.60</strong></div><div>含备料预算<strong>¥8,651.20</strong></div></div>
+ <div class="purchaseBar"><div><b><i data-i="ShoppingCart"></i>采购渠道</b><span>按行查看商品及配套件，价格为估算。</span></div><div><button data-buy="V01"><i data-i="Settings"></i>低配主机</button><button data-buy="V03"><i data-i="Aperture"></i>投影验样</button><button data-buy="price" id="priceCheck"><i data-i="List"></i>报价试算</button><button data-buy="lc"><i data-i="CircuitBoard"></i>立创批量配单</button></div></div>
+ <div class="filters"><div id="groups"></div><div class="filterControls"><select id="supplyFilter" aria-label="采购方式"><option value="">全部渠道</option><option>商品页</option><option>配套采购</option><option>厂家询价</option><option>按图加工</option><option>选型搜索</option></select><div class="search"><i data-i="Search"></i><input type="search" placeholder="名称、型号、店铺或编码" id="bomSearch" aria-label="搜索物料和渠道"></div></div></div>
+ <div class="tableWrap"><table><thead><tr><th>编号</th><th>物料</th><th>采购渠道</th><th>选用规格</th><th>立创编码</th><th>装机</th><th>备料</th><th>估计单价</th><th>采购小计</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="row foot"><span id="shown"></span><span>整机含机载电脑和屏幕，检录口径详见采购表。库存、成交价和配送以下单页为准。</span></div></div>
+</section>
+<dialog id="modal"><div id="dialogBody"></div><button id="dismiss" aria-label="关闭"><i data-i="X"></i></button></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="icons.js"></script><script src="catalog.js"></script><script src="three.js"></script><script src="board-images.js"></script>
+<script src="electronics.js"></script><script src="thumbnails.js"></script><script src="station.js"></script><script src="arena-core.js"></script><script src="flat.js"></script><script src="scene.js"></script><script src="race.js"></script><script src="qr.js"></script><script src="sourcing.js"></script><script src="purchase.js"></script><script src="ui.js"></script>
+</body></html>

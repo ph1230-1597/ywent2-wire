@@ -1,0 +1,160 @@
+/* Purchasing is kept in the existing parts browser and BOM. */
+.purchaseTools,.filterControls,.purchaseBar,.purchaseBar>div,.purchaseBar b,.market,.market a,.offerTitle,.storeLink,.queryLine,.batchActions,.ask,.crossLinks,.crossLinks a{display:flex;align-items:center;gap:8px}
+.purchaseTools #orderBook{color:white;background:var(--a);border-color:var(--a)}
+#orderBook:hover,.storeLink:hover{background:#006b68!important}
+.sheet .totals{margin:14px 0 12px;padding:16px 0}
+.purchaseBar{justify-content:space-between;margin-bottom:16px;padding:8px 14px;border:1px solid #cfe8e6;background:#e9f6f5;border-radius:11px;flex-wrap:wrap}
+.purchaseBar b,.purchaseBar button{color:#006f6c;white-space:nowrap;font-size:.9rem}
+.purchaseBar span{font-size:.82rem;color:#4f6871}
+.purchaseBar>div{gap:12px}
+.purchaseBar button{font-size:.84rem;min-height:31px;padding:6px 10px;background:white;border:1px solid #cce6e2;gap:5px}
+.purchaseBar button:hover,.buyEntry:hover,.buyCopy:hover{background:#d2f0ed}
+.purchaseBar svg,.filterControls svg{width:17px;height:17px}
+#supplyFilter{border:1px solid #dfe6eb;height:41px;border-radius:9px;padding:5px 9px;background:white;font-size:.86rem;color:#354d60}
+#groups button{padding-inline:10px}
+.filterControls .search{width:238px;min-width:0}
+.sheet .tableWrap{max-height:calc(100dvh - 438px);margin:12px 0}
+.tableWrap table :is(th,td){padding:12px clamp(8px,.95vw,15px)}
+.tableWrap thead th{z-index:1}
+.tableWrap table td:nth-child(3){min-width:auto;width:1%;max-width:none}
+.tableWrap td:nth-child(4){white-space:normal;min-width:190px;line-height:1.55}
+.buyEntry{color:#00706d;background:#eaf7f5;gap:5px;min-height:32px;font-size:.84rem;white-space:nowrap;padding:6px 10px;width:100%;justify-content:space-between}
+.buyEntry svg,.buyCopy svg,.purchase a svg,.crossLinks svg,.batchRows svg{width:15px;height:15px}
+.buyEntry.custom{color:#835416;background:#fcf3e4}
+.buyEntry.custom:hover{background:#fae9c9}
+.buyEntry.buyWide{background:#e6f5f3;color:#006e6a;margin:12px 0 2px;gap:8px;min-height:40px;font-size:.92rem;justify-content:flex-start;padding:9px 12px}
+.buyWide span{margin-left:auto;font-weight:400;font-size:.84rem}
+.buyWide svg:first-child{width:18px;height:18px}
+.buyEntry.buyWide:hover{background:#d9f1ef}
+#modal:has(.purchase){max-width:min(650px,94vw);padding:0;overflow:hidden}
+#modal:has(.purchase) #dismiss{background:white;right:15px;top:14px;padding:7px;border:1px solid var(--line);z-index:2}
+#modal:has(.purchase) #dialogBody{overflow:auto;max-height:89dvh;scrollbar-width:thin;scrollbar-color:#c4d5db transparent}
+.purchase{padding:26px 28px;overflow-wrap:anywhere}
+.purchase .eyebrow{font-family:inherit;letter-spacing:.04em;font-weight:600;font-size:.82rem}
+#dialogBody .purchase h2{font-size:1.38rem;margin:8px 0 15px}
+.purchase small{color:var(--muted);font-weight:400;font-size:.84rem;white-space:nowrap}
+.purchase h2 small{margin-left:6px}
+.buyNote{padding:12px 14px;background:#eff6f7;color:#294555;font-size:.91rem;line-height:1.75;border-radius:9px}
+.buyContact{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.88rem;color:#344c61;margin:12px 0 4px;line-height:1.65}
+.buyChecks>.link{width:100%;color:#00746e;background:#f1f9f8;border-color:#d3e9e7;font-size:.87rem}
+.ask{align-items:flex-start;justify-content:space-between;margin:10px 0 12px;position:relative}
+.ask details{width:100%}
+.ask summary{display:list-item;cursor:pointer;font-size:.87rem;font-weight:600;color:#007572;padding:6px 0;min-height:32px}
+.ask .buyCopy{position:absolute;right:0;top:0}
+#dialogBody .purchase p{margin:6px 0 10px;font-size:.9rem;line-height:1.75}
+.purchase .offers{margin:14px 0;display:grid;gap:12px}
+.offers article{border:1px solid #dbe4e8;border-radius:12px;min-width:0;padding:14px 16px;background:white}
+.offerTitle,.queryLine{justify-content:space-between;gap:12px}
+.offerTitle strong{font-size:.95rem;line-height:1.55}
+.storeLink{color:white;background:#007f7c;padding:9px 12px;border-radius:8px;font-size:.87rem;font-weight:550;flex-shrink:0;justify-content:center}
+.queryLine{background:#f5f7f9;color:#516275;font-size:.85rem;margin:12px 0 9px;padding:5px 6px 5px 10px;border-radius:7px}
+.queryLine span{line-height:1.55;user-select:all}
+.buyCopy{color:#00736f;padding:5px 7px;gap:4px;min-height:29px;font-size:.82rem;flex-shrink:0}
+.market{gap:16px;flex-wrap:wrap;font-size:.83rem}
+.market span{color:var(--muted)}
+.market a,.crossLinks a,.crossLinks button{color:#007571;gap:4px;font-size:.84rem;min-height:26px}
+.market a:hover,.crossLinks a:hover{text-decoration:underline}
+.market svg.icon{width:13px;height:13px}
+.buyChecks h3,.purchase h3{font-size:.98rem;margin:16px 0 9px}
+.buyChecks b{color:var(--ink);margin-right:10px;font-weight:600}
+.crossLinks{flex-wrap:wrap;margin:12px 0 0}
+.crossLinks button{padding:5px 9px;background:#eef6f6}
+.crossLinks a{padding:4px 6px 4px 0}
+.buyEnd{font-size:.8rem;line-height:1.7;color:#627181;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.batchActions{margin:14px 0;flex-wrap:wrap}
+.batchActions .storeLink{background:#e6f5f3;color:#007571}
+.batchActions .storeLink:hover{color:white}
+.batchRows button{border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;display:grid;grid-template-columns:82px 1fr 40px 16px;width:100%;gap:6px;text-align:left;font-size:.82rem}
+.batchRows b{color:#007571;font-weight:550}
+@media(min-width:801px) and (max-width:1180px){
+ .sheet{padding:18px 2%}
+ #groups button{padding-inline:7px;font-size:.83rem}
+ .sheet .tableWrap{max-height:calc(100dvh - 455px)}
+ .filterControls .search{width:210px}
+}
+@media(max-width:800px){
+ .sheet .totals{gap:11px 0;padding:12px 0}
+ .sheet .totals strong{margin-top:2px}
+ .purchaseBar{display:block;padding:9px 10px}
+ .purchaseBar>div:first-child{display:block}
+ .purchaseBar span{display:block;margin:6px 0 9px;line-height:1.5}
+ .purchaseBar>div{gap:8px}
+ .purchaseBar button{padding:7px;flex:1;font-size:.8rem}
+ .purchaseTools{gap:5px}
+ .purchaseTools :is(a,button){padding:7px;font-size:.82rem;gap:4px}
+ #groups{gap:1px}
+ #groups button{padding:4px 6px}
+ .sheet .filters{gap:7px}
+ .filterControls{width:100%}
+ #supplyFilter{max-width:108px}
+ .sheet .tableWrap{max-height:none}
+ .tableWrap table{display:block;font-size:.87rem;white-space:normal}
+ .tableWrap thead{display:none}
+ .tableWrap tbody{display:block}
+ .tableWrap tr{display:grid;grid-template-columns:1fr 1fr 104px;gap:6px 4px;border-bottom:1px solid var(--line);padding:12px}
+ .tableWrap tr:last-child{border:0}
+ .tableWrap table td{padding:0;border:0;align-self:center;font-size:.8rem;color:#506175}
+ .tableWrap table td:nth-child(1){grid-row:1;grid-column:1/3;align-self:start;font-size:.75rem;line-height:18px;color:#007571}
+ .tableWrap table td:nth-child(2){grid-row:1;grid-column:1/3;padding-top:20px;font-size:.96rem;color:var(--ink)}
+ .tableWrap table td:nth-child(3){grid-column:3;grid-row:1;justify-self:end;width:auto}
+ .tableWrap table td:nth-child(4){grid-column:1/-1;grid-row:2;min-width:0}
+ .tableWrap table td:nth-child(5){grid-column:1/-1;grid-row:3;color:#007571}
+ .tableWrap table td:nth-child(5):empty,.tableWrap table td:nth-child(8){display:none}
+ .tableWrap td:nth-child(6):before{content:'装机 '}
+ .tableWrap td:nth-child(7):before{content:'备料 '}
+ .tableWrap td:nth-child(9){text-align:right;white-space:nowrap;font-weight:600}
+ .tableWrap table td.empty{grid-column:1/-1;text-align:center}
+ .purchase{padding:20px 16px}
+ #dialogBody .purchase h2{font-size:1.18rem;margin-top:7px}
+ .offerTitle{display:block}
+ .offerTitle a,.offerTitle small{display:flex;margin-top:9px}
+ .offers article{padding:13px}
+ .market{gap:12px}
+ .market a,.market span,.crossLinks a,.crossLinks button{font-size:.8rem}
+ .queryLine{gap:1px;margin:10px 0 5px;font-size:.8rem}
+ .buyNote{font-size:.88rem}
+ .batchRows button{grid-template-columns:70px 1fr 32px 14px}
+}
+@media(max-width:380px){
+ .purchaseBar button svg,.market svg.icon{display:none}
+ .sheet .row:first-child{gap:5px}
+ .sheet h1{font-size:1.2rem}
+ .market{gap:10px}
+}
+
+
+.purchaseBar>div:last-child{flex-wrap:wrap;gap:7px}
+.hostTest{margin:14px 0;padding:15px;background:#f7fafb;border:1px solid #dce9ee;border-radius:12px}
+#dialogBody .purchase .hostTest h3{margin:0 0 9px}
+.hostTest summary{cursor:pointer;color:#007571;font-size:.88rem;font-weight:600}
+.hostTest .link{display:flex;margin-top:13px;color:#007571;font-size:.84rem;background:white}
+.trialInputs,.trialResults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;color:#486070;font-size:.83rem;margin:16px 0}
+.trialInputs input{width:100%;border-radius:8px;border:1px solid #b5cdd1;padding:10px 7px;background:white;color:#183a4a;font:inherit;font-size:1.02rem;margin-top:7px}
+.trialResults{padding:13px 8px;background:#e5f4f1;text-align:center;border-radius:9px;color:#266767}
+.trialResults strong{display:block;font-size:1rem;color:#00655f;margin-top:6px;font-variant-numeric:tabular-nums}
+.coverTop{display:flex;justify-content:space-between;font-size:.86rem;color:#32576b}
+#sampleHeight{width:100%;accent-color:#007571;margin:12px 0;cursor:ew-resize}
+.coverPlot{position:relative;height:72px;background:#ecf2f4;border-radius:6px;overflow:hidden}
+.coverPlot span{position:absolute;inset:0 20%;padding-top:45px;text-align:center;border-inline:1px dashed #3a555e;font-size:.8rem;color:#415e68}
+.coverPlot i{position:absolute;top:8px;height:20px;background:#128787c9;border-radius:3px}
+.coverPlot i+i{top:21px;background:#3278bd96}
+@media(max-width:540px){
+ .trialInputs,.trialResults{grid-template-columns:1fr}
+ .trialInputs label,.trialResults>div{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:0 6px}
+ .trialInputs input{width:44%;margin:0}
+ .trialResults strong{font-size:.92rem;margin:0}
+ .hostTest{padding:12px}
+ .purchaseBar>div:last-child{display:grid;grid-template-columns:1fr 1fr}
+ .purchaseBar>div:last-child button{justify-content:center}
+}
+
+
+.hostLine{font-size:.9rem;color:#126669;font-weight:600;margin:13px 0 2px}
+#timing{margin:12px 0 0}
+#timing .trialInputs,#timing .trialResults{grid-template-columns:repeat(2,minmax(0,1fr))}
+#timing strong{margin-bottom:6px}
+@media(max-width:540px){
+ #timing .trialInputs{grid-template-columns:1fr}
+ #timing .trialResults>div{display:block}
+ .hostLine{line-height:1.85}
+}
